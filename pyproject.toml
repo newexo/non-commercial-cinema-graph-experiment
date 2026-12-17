@@ -9,7 +9,7 @@ readme = "README.md"
 # themselves at <4.0 against an unbounded range. Equivalent to the old
 # Poetry-style `python = "^3.11.5"`. The floor is art-graph's.
 requires-python = ">=3.11.5,<4.0"
-dependencies = []
+dependencies = ["sqlalchemy (>=2.1.10,<3.0.0)", "pydantic (>=2.14.4,<3.0.0)"]
 
 [tool.poetry]
 packages = [{ include = "non_commercial_cinema_graph" }]
@@ -50,6 +50,8 @@ select = ["E", "F", "I", "UP", "ERA001"]
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
 "_version.py" = ["F841"]
+# Test data is whole TSV rows, which read better unbroken.
+"*/tests/*" = ["E501"]
 # A vulture baseline is a list of bare names, so every line is an undefined
 # reference. See `make deadcode` for when this file exists.
 "deadcode-whitelist.py" = ["F821"]
