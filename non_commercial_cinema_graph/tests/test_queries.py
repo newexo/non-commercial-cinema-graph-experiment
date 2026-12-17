@@ -103,3 +103,10 @@ def test_lookup_of_unknown_ids(db):
     with pytest.raises(name_lookup.TitleNotFound):
         name_lookup.title_lookup(db, 99)
 
+
+def test_famous_query_joins_titles_before_referring_to_them(db):
+    sql = str(queries.famous_query(db))
+    from_clause = sql.split("FROM", 1)[1].split("WHERE", 1)[0]
+    assert from_clause.index("JOIN title_basics") < from_clause.index(
+        "title_ratings ON"
+    )

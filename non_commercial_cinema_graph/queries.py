@@ -56,12 +56,12 @@ def famous_query(session):
     return (
         session.query(imdb_orm.TitlePrincipals)
         .join(
-            imdb_orm.TitleRatings,
-            imdb_orm.TitleBasics.tconst == imdb_orm.TitleRatings.tconst,
-        )
-        .join(
             imdb_orm.TitleBasics,
             imdb_orm.TitleBasics.tconst == imdb_orm.TitlePrincipals.tconst,
+        )
+        .join(
+            imdb_orm.TitleRatings,
+            imdb_orm.TitleBasics.tconst == imdb_orm.TitleRatings.tconst,
         )
         .filter(
             imdb_orm.TitleBasics.titleType == "movie",
