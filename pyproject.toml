@@ -1,6 +1,6 @@
 [project]
 name = "non_commercial_cinema_graph"
-version = "0.0.2"
+version = "0.0.3"
 description = "Builds a cinema collaboration graph from the IMDb non-commercial datasets"
 authors = [{ name = "Reuben Brasher", email = "rkbrasher@gmail.com" }]
 license = "MIT"
