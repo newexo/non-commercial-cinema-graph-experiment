@@ -9,7 +9,13 @@ readme = "README.md"
 # themselves at <4.0 against an unbounded range. Equivalent to the old
 # Poetry-style `python = "^3.11.5"`. The floor is art-graph's.
 requires-python = ">=3.11.5,<4.0"
-dependencies = ["sqlalchemy (>=2.1.10,<3.0.0)", "pydantic (>=2.14.4,<3.0.0)", "requests (>=2.34.2,<3.0.0)"]
+dependencies = [
+    "sqlalchemy (>=2.1.10,<3.0.0)",
+    "pydantic (>=2.14.4,<3.0.0)",
+    "requests (>=2.34.2,<3.0.0)",
+    "art-graph @ git+https://github.com/newexo/artist-graph.git@v0.4.1",
+    "networkx (>=3.3,<4.0)",
+]
 
 [tool.poetry]
 packages = [{ include = "non_commercial_cinema_graph" }]
