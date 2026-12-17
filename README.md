@@ -1,15 +1,53 @@
 # Non-Commercial Cinema Graph Experiment
 
 An experiment in building a graph of films and the people who made them from
-IMDb's [non-commercial datasets](https://developer.imdb.com/non-commercial-datasets/),
+IMDb's [non-commercial datasets](https://data.imdb.com/non-commercial-datasets/),
 using [Art Graph](https://github.com/newexo/artist-graph). Titles and people
 become the nodes of an Art Graph professional graph, with an edge between a
 person and each title they worked on.
 
-**The data is for personal and non-commercial use only.** IMDb licenses these
-datasets on that condition, and this project must not be used for anything
-else. The datasets are not part of this repository: they are downloaded
-separately, and their location is given to the tools when they run.
+Information courtesy of IMDb (https://www.imdb.com). Used with permission.
+
+## Terms of use
+
+**The data is for personal and non-commercial use only.** The project, and
+anything built with it, works under these conditions:
+
+- IMDb's [conditions for using its data](https://help.imdb.com/article/imdb/general-information/can-i-use-imdb-data-in-my-software/G5JTRESSHJBBHTGX):
+  the data may not be "altered/republished/resold/repurposed to create any
+  kind of online/offline database of movie information (except for individual
+  personal use)", and the credit line above is required. IMDb may withdraw
+  permission at any time.
+- The datasets' [own page](https://data.imdb.com/non-commercial-datasets/),
+  which allows holding local copies, and IMDb's
+  [Conditions of Use](https://www.imdb.com/conditions).
+- **No IMDb data in this repository.** Each person downloads their own copy,
+  and the database built from it stays on their machine.
+- **No requests to IMDb's web pages,** by this project or any library it uses.
+  The data comes only from the dataset files.
+
+This project and its authors are not affiliated with IMDb; see
+[DISCLAIMER.md](DISCLAIMER.md).
+
+## Getting the data
+
+The files are downloaded to `~/datasets/imdb/` by default, outside the
+repository. Both scripts take `--data-dir` to use another directory.
+
+```bash
+python scripts/imdb_download.py
+python scripts/imdb_load.py --filter-missing-keys
+```
+
+`imdb_download.py` fetches the seven files from `https://datasets.imdbws.com/`,
+which IMDb refreshes daily. An interrupted download resumes where it stopped,
+unless IMDb has published a newer file since, in which case it starts again.
+Files already downloaded are skipped; delete one to fetch it again.
+
+`imdb_load.py` rebuilds a SQLite database, `IM.db` in the data directory,
+loading 10,000 rows at a time and logging its progress and timings. Every
+table is dropped first, so each run starts afresh. `--filter-missing-keys`
+drops rows that refer to a title or person missing from the files.
 
 ## Setup
 
