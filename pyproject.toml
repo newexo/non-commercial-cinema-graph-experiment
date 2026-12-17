@@ -13,7 +13,7 @@ dependencies = [
     "sqlalchemy (>=2.1.10,<3.0.0)",
     "pydantic (>=2.14.4,<3.0.0)",
     "requests (>=2.34.2,<3.0.0)",
-    "art-graph @ git+https://github.com/newexo/artist-graph.git@v0.4.1",
+    "art-graph @ git+https://github.com/newexo/artist-graph.git@v0.4.2",
     "networkx (>=3.3,<4.0)",
 ]
 
