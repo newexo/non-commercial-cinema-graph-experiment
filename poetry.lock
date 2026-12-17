@@ -139,7 +139,7 @@ test = ["dateparser (==1.*)", "pre-commit", "pytest", "pytest-cov", "pytest-mock
 
 [[package]]
 name = "art-graph"
-version = "0.5.0"
+version = "0.5.1"
 description = "Tools for creating and analyzing art graphs"
 optional = false
 python-versions = ">=3.11.5,<4.0"
@@ -158,8 +158,8 @@ sqlalchemy = ">=2.0.49,<3.0.0"
 [package.source]
 type = "git"
 url = "https://github.com/newexo/artist-graph.git"
-reference = "v0.5.0"
-resolved_reference = "b940ebc330ce912641b41ded2127559ae6b61d56"
+reference = "v0.5.1"
+resolved_reference = "1d190e346514494eb9be250b24db6b6b1505b1d3"
 
 [[package]]
 name = "asttokens"
@@ -4341,4 +4341,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11.5,<4.0"
-content-hash = "1abd3ebd6967825827e84c168893dff7c2b890d4446da893847604094f503d5e"
+content-hash = "3440920ef0f5c41eeca1bfe7f80261621e4d0de90172fadfefcb7e15e565dc8e"
