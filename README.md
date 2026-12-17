@@ -49,6 +49,34 @@ loading 10,000 rows at a time and logging its progress and timings. Every
 table is dropped first, so each run starts afresh. `--filter-missing-keys`
 drops rows that refer to a title or person missing from the files.
 
+On a laptop, loading all seven files took about 100 minutes and gave a 10 GB
+database; memory use stays small.
+
+## Building the famous graph
+
+The famous graph links people to the films they were billed first or second
+in, counting only films that are not adult films, rated 6.0 or more, with at
+least 10,000 votes. It is built from the loaded database:
+
+```bash
+python scripts/imdb_famous_graph.py --output ~/datasets/imdb/famous.jsonl
+```
+
+The script prints a summary and, with `--output`, saves the graph in
+art-graph's JSON Lines format, which `art_graph.cinegraph.graph_io.load` reads
+back. It takes the same `--data-dir`, `--db-name` and `--db-uri` options as
+`imdb_load.py`, and `--top` sets how many people the summary lists.
+
+From the files of 16 December 2026, it took about 15 seconds and gave:
+
+```
+7,223 people, 9,534 films, 18,541 edges
+1,453 connected pieces; the largest has 11,653 of 16,757 nodes (69.5%)
+```
+
+The saved graph holds only IDs; names and titles are looked up in the
+database, for example with `name_lookup`.
+
 ## Setup
 
 ```bash
