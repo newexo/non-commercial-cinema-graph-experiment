@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import sqlalchemy
 
 from .. import locations
@@ -15,17 +17,21 @@ def test_imdb_files():
     }
 
 
-def test_db_path_for_sqlite():
-    assert str(locations.db_path_for_sqlite()).endswith("data/IM.db")
-
-    assert str(locations.db_path_for_sqlite("foo-bar.db")).endswith("data/foo-bar.db")
+def test_default_data_dir_is_outside_the_repository():
+    assert locations.DEFAULT_DATA_DIR == Path.home() / "datasets" / "imdb"
 
 
-def test_get_sqlite_engine():
+def test_db_path_for_sqlite(tmp_path):
+    assert locations.db_path_for_sqlite() == locations.DEFAULT_DATA_DIR / "IM.db"
+    assert (
+        locations.db_path_for_sqlite("foo-bar.db", tmp_path) == tmp_path / "foo-bar.db"
+    )
+
+
+def test_get_sqlite_engine(tmp_path):
     engine = locations.get_sqlite_engine()
     assert isinstance(engine, sqlalchemy.engine.base.Engine)
-    assert engine.url.database.endswith("data/IM.db")
+    assert engine.url.database == str(locations.DEFAULT_DATA_DIR / "IM.db")
 
-    assert locations.get_sqlite_engine("foo-bar.db").url.database.endswith(
-        "data/foo-bar.db"
-    )
+    engine = locations.get_sqlite_engine("foo-bar.db", tmp_path)
+    assert engine.url.database == str(tmp_path / "foo-bar.db")
