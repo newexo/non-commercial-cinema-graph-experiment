@@ -105,7 +105,8 @@ def add_contribution(g, row):
         g.edges[(person, work)]["contributions"].update(contributions)
     else:
         g.add_edge(person, work, contributions=contributions)
-    g.edges[(person, work)]["ordering"] = row["ordering"]
+    edge = g.edges[(person, work)]
+    edge["ordering"] = min(edge.get("ordering", row["ordering"]), row["ordering"])
 
 
 def has_profession(n, profession):

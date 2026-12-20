@@ -2,6 +2,7 @@ import math
 
 import networkx as nx
 import pytest
+from art_graph.cinegraph import fame
 from art_graph.cinegraph.node_types import PersonNode, WorkNode
 
 from .. import imdb_tsv, weights
@@ -117,3 +118,55 @@ def test_weight_by_rating_with_a_missing_rating():
     assert g.edges[(ADA, FIRST)]["rating_weight"] == 0
     assert g.edges[(ADA, SECOND)]["rating_weight"] == pytest.approx(0.70)
     assert g.edges[(DEE, FIRST)]["rating_weight"] == 0
+
+
+def credit(g, person, work, ordering, category="actor"):
+    imdb_tsv.add_contribution(
+        g,
+        {
+            "tconst": f"tt{work.id:07d}",
+            "ordering": ordering,
+            "nconst": f"nm{person.id:07d}",
+            "category": category,
+            "job": "\\N",
+        },
+    )
+
+
+def test_weight_by_murdock_billing_follows_billing_among_actors():
+    g = make_graph()
+    credit(g, BEA, FIRST, 3, category="actress")
+    weights.weight_by_murdock_billing(g)
+    x = fame.normalized_exponential_decay(2)
+    assert g.edges[(ADA, FIRST)]["weight"] == pytest.approx(x[0])
+    assert g.edges[(BEA, FIRST)]["weight"] == pytest.approx(x[1])
+    assert g.edges[(DEE, FIRST)]["weight"] == 0
+    assert g.edges[(ADA, SECOND)]["weight"] == pytest.approx(1)
+
+
+def test_weight_by_murdock_billing_does_not_cap_the_billing():
+    g = make_graph()
+    credit(g, ADA, FOURTH, 12)
+    credit(g, DEE, FOURTH, 11)
+    weights.weight_by_murdock_billing(g)
+    x = fame.normalized_exponential_decay(3)
+    assert g.edges[(BEA, FOURTH)]["weight"] == pytest.approx(x[0])
+    assert g.edges[(DEE, FOURTH)]["weight"] == pytest.approx(x[1])
+    assert g.edges[(ADA, FOURTH)]["weight"] == pytest.approx(x[2])
+
+
+def test_weight_by_murdock_billing_takes_an_exponent_and_a_weight_name():
+    g = make_graph()
+    credit(g, BEA, FIRST, 3, category="actress")
+    weights.weight_by_murdock_billing(g, exponent=-2.0, weight="billing")
+    x = fame.normalized_exponential_decay(2, exponent=-2.0)
+    assert g.edges[(ADA, FIRST)]["billing"] == pytest.approx(x[0])
+    assert g.edges[(BEA, FIRST)]["billing"] == pytest.approx(x[1])
+    assert "weight" not in g.edges[(ADA, FIRST)]
+
+
+def test_weight_by_murdock_billing_refuses_an_edge_without_billing():
+    g = make_graph()
+    del g.edges[(ADA, FIRST)]["ordering"]
+    with pytest.raises(KeyError):
+        weights.weight_by_murdock_billing(g)
