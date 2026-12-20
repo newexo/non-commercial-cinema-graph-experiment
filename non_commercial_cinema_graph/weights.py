@@ -2,6 +2,7 @@
 
 import math
 
+import networkx as nx
 import numpy as np
 from art_graph.cinegraph import fame
 
@@ -45,6 +46,34 @@ def weight_only_actors(g, weight="weight", acted_in=imdb_tsv.acted_in):
 def weight_credit_order(g, get_order=imdb_tsv.get_order, weight="weight"):
     fame.weight_by_function(
         g, lambda p, w: credit_order_weight(get_order(g.edges[(p, w)])), weight=weight
+    )
+
+
+def weight_by_murdock_billing(
+    g: nx.Graph,
+    *,
+    exponent: float = fame.murdock_exponent,
+    weight: str = "weight",
+) -> None:
+    """Weight each title's acting edges by billing, with the Murdock decay.
+
+    Within each title, actors are ranked by their ``ordering`` in IMDb's
+    ``title.principals``, uncapped, and weighted with
+    ``fame.normalized_exponential_decay``, so a title's acting weights sum to 1.
+    Every other edge, such as a director's or a writer's, gets 0. An acting
+    edge without an ``ordering`` raises ``KeyError``.
+    """
+    acting = []
+    for edge in g.edges:
+        if imdb_tsv.acted_in(g.edges[edge]):
+            acting.append(edge)
+        else:
+            g.edges[edge][weight] = 0
+    fame.weight_by_edge_order(
+        g.edge_subgraph(acting),
+        lambda e: e["ordering"],
+        exponent=exponent,
+        weight=weight,
     )
 
 

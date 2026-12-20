@@ -116,6 +116,21 @@ def test_add_contribution_merges_a_second_role():
     }
 
 
+def test_add_contribution_keeps_the_best_billing():
+    g = make_graph()
+    imdb_tsv.add_contribution(
+        g,
+        {
+            "tconst": "tt0000101",
+            "ordering": 9,
+            "nconst": "nm0000001",
+            "category": "producer",
+            "job": "\\N",
+        },
+    )
+    assert g.edges[(ADA, FIRST)]["ordering"] == 1
+
+
 def test_has_profession():
     g = make_graph()
     assert not imdb_tsv.has_profession_in_graph(g, PersonNode(8888888888), "actor")
