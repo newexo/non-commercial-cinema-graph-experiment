@@ -98,9 +98,6 @@ RATINGS = [
     {"tconst": "tt0000104", "averageRating": 6.6, "numVotes": 7000},
     {"tconst": "tt0000199", "averageRating": 8.0, "numVotes": 9000},
 ]
-# Population mean and standard deviation of the four titles' votes.
-VOTES_MEAN = 4000.0
-VOTES_STD = 2236.0679774997896
 
 # nm0000007, nm0000008, nm0000009 and tt0000199 are unknown, so those credits
 # add no edge.

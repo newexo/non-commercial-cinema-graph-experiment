@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 import sqlalchemy
-from art_graph.cinegraph import graph_io
+from art_graph.graph import graph_io
 from sqlalchemy.orm import Session
 
 from non_commercial_cinema_graph import famous, locations
