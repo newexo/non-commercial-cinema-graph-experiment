@@ -1,5 +1,5 @@
 import networkx as nx
-from art_graph.cinegraph.node_types import PersonNode, WorkNode
+from art_graph.graph.node_types import PersonNode, WorkNode
 
 from . import imdb_non_commercial_orm_models as imdb_orm
 

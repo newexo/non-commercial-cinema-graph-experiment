@@ -3,7 +3,7 @@ import math
 
 import networkx as nx
 import pandas as pd
-from art_graph.cinegraph.node_types import PersonNode, WorkNode
+from art_graph.graph.node_types import PersonNode, WorkNode
 
 from .. import imdb_tsv
 from .tsv_rows import BASICS, NAMES, PRINCIPALS, RATINGS, make_graph

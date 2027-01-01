@@ -1,7 +1,7 @@
 import networkx as nx
 import pytest
-from art_graph.cinegraph import graph_io
-from art_graph.cinegraph.node_types import PersonNode, WorkNode
+from art_graph.graph import graph_io
+from art_graph.graph.node_types import PersonNode, WorkNode
 
 from .. import famous
 from .. import imdb_non_commercial_orm_models as imdb_orm

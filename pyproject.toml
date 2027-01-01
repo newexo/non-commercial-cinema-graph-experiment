@@ -1,6 +1,6 @@
 [project]
 name = "non_commercial_cinema_graph"
-version = "0.1.3"
+version = "0.1.4"
 description = "Builds a cinema collaboration graph from the IMDb non-commercial datasets"
 authors = [{ name = "Reuben Brasher", email = "rkbrasher@gmail.com" }]
 license = "MIT"
@@ -13,10 +13,9 @@ dependencies = [
     "sqlalchemy (>=2.1.10,<3.0.0)",
     "pydantic (>=2.14.4,<3.0.0)",
     "requests (>=2.34.2,<3.0.0)",
-    "art-graph @ git+https://github.com/newexo/artist-graph.git@v0.5.2",
+    "art-graph @ git+https://github.com/newexo/artist-graph.git@v1.0.2",
     "networkx (>=3.3,<4.0)",
     "pandas (>=2.3.3,<3.0.0)",
-    "numpy (>=2.0,<3.0)",
 ]
 
 [tool.poetry]

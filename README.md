@@ -63,7 +63,7 @@ python scripts/imdb_famous_graph.py --output ~/datasets/imdb/famous.jsonl
 ```
 
 The script prints a summary and, with `--output`, saves the graph in
-art-graph's JSON Lines format, which `art_graph.cinegraph.graph_io.load` reads
+art-graph's JSON Lines format, which `art_graph.graph.graph_io.load` reads
 back. It takes the same `--data-dir`, `--db-name` and `--db-uri` options as
 `imdb_load.py`, and `--top` sets how many people the summary lists.
 
@@ -76,24 +76,6 @@ From the files of 16 December 2026, it took about 15 seconds and gave:
 
 The saved graph holds only IDs; names and titles are looked up in the
 database, for example with `name_lookup`.
-
-## Edge weights
-
-`weights.py` weights the edges of a graph built by `imdb_tsv`, whose edges
-carry each person's roles and their billing, the `ordering` in
-`title.principals`. A person credited more than once on a title keeps their
-best billing.
-
-- `weight_by_murdock_billing` ranks each title's actors by billing and
-  weights them with art-graph's `fame.weight_by_edge_order`, an exponential
-  decay at the rate fitted by Murdock (1962) to the primacy effect in free
-  recall (https://doi.org/10.1037/h0045106). A title's acting weights sum to
-  1, and every other credit gets 0.
-- `weight_credit_order` is the older curve, `tanh((1 - ordering) / 3) + 1`,
-  with billing capped at 10.
-
-The famous graph's edges carry no roles or billing, so these weights do not
-apply to it.
 
 ## Setup
 

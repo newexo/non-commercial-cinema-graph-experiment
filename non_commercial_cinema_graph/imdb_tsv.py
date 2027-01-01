@@ -7,7 +7,7 @@ principals file is better loaded into the database (``load.py``) and queried.
 from pathlib import Path
 
 import pandas as pd
-from art_graph.cinegraph.node_types import PersonNode, WorkNode
+from art_graph.graph.node_types import PersonNode, WorkNode
 
 from .locations import DEFAULT_DATA_DIR
 

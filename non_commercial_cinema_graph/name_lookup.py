@@ -1,4 +1,4 @@
-from art_graph.cinegraph.node_types import ProfessionalNode
+from art_graph.graph.node_types import ProfessionalNode
 
 from . import imdb_non_commercial_orm_models as imdb_orm
 
